@@ -1,11 +1,18 @@
 ---
 import SiteLayout from './SiteLayout.astro';
 
-const { title, description } = Astro.props;
+const { title, description, pubDate } = Astro.props;
+
+// The post's publish date, shown on the title bar (it comes from the "Publish date" field)
+const dateText = pubDate
+  ? new Date(pubDate)
+      .toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
+      .toUpperCase()
+  : 'BLOG ENTRY';
 ---
 <SiteLayout title={title} description={description}>
   <article class="win98-window">
-    <div class="win98-title">📝 BLOG ENTRY</div>
+    <div class="win98-title">{dateText}</div>
     <div class="win98-content post-content">
       <h1>{title}</h1>
       <hr />
