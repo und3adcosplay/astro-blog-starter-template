@@ -1,0 +1,46 @@
+# Settings for Pages CMS, the website you can use to write posts without touching code.
+# This file only describes how the editing screens look. It does not change how your site
+# looks or how it is built.
+
+# Where uploaded pictures are saved, and the web address that gets written into the post.
+# A picture uploaded as "photo.jpg" is saved in public/blog-images and shows up on the
+# site at /blog-images/photo.jpg
+media:
+  input: public/blog-images
+  output: /blog-images
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    # Your posts live here, one file per post
+    path: src/content/blog
+    # A post called "My First Post" is saved as my-first-post.md, so its address on the
+    # site is /blog/my-first-post/ (without this line, a date would be added to the front)
+    filename: "{primary}.md"
+    view:
+      fields: [title, pubDate]
+      primary: title
+    # These match the fields your blog expects in src/content.config.ts
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Short description
+        type: text
+        required: true
+      - name: pubDate
+        label: Publish date
+        type: date
+        required: true
+      - name: updatedDate
+        label: Updated date (optional)
+        type: date
+      - name: heroImage
+        label: Main picture (optional)
+        type: image
+      - name: body
+        label: Post
+        type: rich-text
